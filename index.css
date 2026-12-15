@@ -194,11 +194,19 @@ body {
     }
 
     .todayTempParentDiv {
-        width: 100%;
-        flex-wrap: wrap;
-        margin: auto;
-        gap: 15px;
-    }
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+}
+
+.todayTemp {
+    min-width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 10px;
+}
     .extraMetric {
         background: rgba(212, 212, 212, 0.4);
         padding: 5% 2%;
