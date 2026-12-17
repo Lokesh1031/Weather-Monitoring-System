@@ -1,5 +1,5 @@
 body {
-    background: url('./2148933766.jpg');
+    background: url('./image.png');
     background-position: bottom;
     background-attachment: fixed;
     font-family: "Comfortaa", sans-serif;
@@ -129,6 +129,37 @@ body {
 
 
 
+
+
+
+
+.homeButton {
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    z-index: 1000;
+
+    padding: 10px 18px;
+    border-radius: 25px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.homeButton:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+
+
 @media only screen and (max-width:767px) {
     .leftDiv {
         width: 100%;
@@ -213,5 +244,55 @@ body {
         width: fit-content;
         border-radius: 15px;
         align-items: center;
+    }
+}
+@media screen and (max-width: 768px) {
+
+    .mainContentParentDiv {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .leftDiv,
+    .rightDiv {
+        width: 100%;
+    }
+
+    .rightRow {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .rowOne {
+        justify-content: space-around;
+    }
+
+    .rowTwo {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .AQI,
+    .sunRise {
+        width: 100%;
+    }
+
+    .todayTempParentDiv {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .todayTemp {
+        flex: 1 1 80px;
+    }
+
+    .forecastRow {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    body {
+        overflow-x: hidden;
     }
 }
