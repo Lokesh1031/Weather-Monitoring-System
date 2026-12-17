@@ -9,7 +9,6 @@ html,
 body {
     width: 100%;
     height: 100%;
-    overflow: hidden;
 }
 
 body {
@@ -22,6 +21,7 @@ body {
     color: white;
 }
 
+
 .welcome-page {
     width: 100%;
     height: 100vh;
@@ -33,7 +33,6 @@ body {
     flex-direction: column;
     justify-content: space-between;
 }
-
 
 .navbar {
     display: flex;
@@ -120,6 +119,7 @@ body {
     margin-bottom: 25px;
 }
 
+
 .get-started {
     display: inline-flex;
     align-items: center;
@@ -163,6 +163,7 @@ body {
     color: #5deda5;
     font-weight: bold;
 }
+
 
 .hero-visual {
     position: relative;
@@ -263,9 +264,6 @@ body {
 }
 
 
-/* ==============================
-   FEATURES SECTION
-============================== */
 
 .features {
     display: grid;
@@ -315,7 +313,16 @@ body {
 }
 
 
-@media (max-width: 900px) {
+.footer {
+    text-align: center;
+    padding-top: 12px;
+    font-size: 10px;
+    color: #d4e5f5;
+}
+
+
+
+@media screen and (max-width: 900px) {
 
     .welcome-page {
         padding: 18px 5%;
@@ -338,18 +345,39 @@ body {
     .feature-card {
         padding: 10px;
     }
-
 }
 
-@media (max-width: 650px) {
+@media screen and (max-width: 650px) {
+
+    html,
+    body {
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body {
+        background-position: center;
+        background-attachment: scroll;
+    }
 
     .welcome-page {
-        padding: 12px 5%;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 15px 5%;
+        overflow: visible;
+        justify-content: flex-start;
+        gap: 20px;
     }
 
     .navbar {
         flex-direction: column;
         gap: 8px;
+        flex-shrink: 0;
     }
 
     .logo {
@@ -363,14 +391,23 @@ body {
 
     .tagline {
         font-size: 10px;
+        text-align: center;
     }
 
     .hero {
+        flex: none;
+        min-height: auto;
         flex-direction: column;
         text-align: center;
         justify-content: center;
-        gap: 0;
+        gap: 10px;
         padding: 10px 0;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
     }
 
     .welcome-label {
@@ -381,6 +418,7 @@ body {
 
     .hero-content h1 {
         font-size: 32px;
+        line-height: 1.25;
         margin-bottom: 10px;
     }
 
@@ -389,6 +427,7 @@ body {
         line-height: 1.6;
         margin-bottom: 15px;
     }
+
 
     .get-started {
         padding: 7px 17px;
@@ -405,16 +444,22 @@ body {
         font-size: 9px;
     }
 
+
     .hero-visual {
         width: 100%;
+        max-width: 350px;
         height: 190px;
+        flex-shrink: 1;
         transform: scale(0.65);
-        margin: -25px 0;
+        margin: -20px 0;
     }
 
+
     .features {
+        width: 100%;
         grid-template-columns: repeat(2, 1fr);
-        gap: 7px;
+        gap: 8px;
+        flex-shrink: 0;
     }
 
     .feature-card {
@@ -439,6 +484,35 @@ body {
     .footer {
         font-size: 8px;
         padding-top: 7px;
+        text-align: center;
+    }
+}
+
+
+@media screen and (max-width: 360px) {
+
+    .hero-content h1 {
+        font-size: 27px;
     }
 
+    .hero-visual {
+        transform: scale(0.55);
+        margin: -30px 0;
+    }
+
+    .features {
+        gap: 6px;
+    }
+
+    .feature-card {
+        padding: 6px;
+    }
+
+    .feature-card h3 {
+        font-size: 8px;
+    }
+
+    .feature-card p {
+        font-size: 7px;
+    }
 }

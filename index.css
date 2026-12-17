@@ -1,22 +1,27 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
     background: url('./image.png');
-    background-position: bottom;
+    background-position: bottom center;
+    background-size: cover;
     background-attachment: fixed;
+    background-repeat: no-repeat;
     font-family: "Comfortaa", sans-serif;
     color: white;
+    overflow-x: hidden;
 }
 
 
 .searchBar {
     height: 10vh;
-
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-.inputfield {
-    outline: none;
 }
 
 .searchBarParentDiv {
@@ -30,7 +35,7 @@ body {
     border-radius: 25px;
     padding: 10px;
     outline: none;
-    border: 0px;
+    border: none;
 }
 
 .searchIcon {
@@ -46,6 +51,7 @@ body {
 
 .mainContentParentDiv {
     height: 90vh;
+    display: flex;
     flex-direction: row;
 }
 
@@ -129,26 +135,18 @@ body {
 
 
 
-
-
-
-
 .homeButton {
     position: fixed;
     top: 15px;
     left: 20px;
     z-index: 1000;
-
     padding: 10px 18px;
     border-radius: 25px;
-
     color: white;
     text-decoration: none;
     font-size: 14px;
-
     background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(255, 255, 255, 0.4);
-
     backdrop-filter: blur(10px);
     transition: 0.3s;
 }
@@ -159,117 +157,141 @@ body {
 }
 
 
+@media screen and (min-width: 768px) and (max-width: 1024px) {
 
-@media only screen and (max-width:767px) {
+    .leftDiv {
+        width: 35%;
+    }
+
+    .rightDiv {
+        width: 65%;
+        padding-right: 20px;
+    }
+
+    .leftChild {
+        width: 90%;
+    }
+
+    .extraMetric {
+        padding: 15px 10px;
+    }
+
+    .rowTwoDiv {
+        width: 48%;
+    }
+}
+
+
+@media screen and (max-width: 767px) {
+
+    body {
+        background-position: center;
+        background-attachment: scroll;
+        overflow-x: hidden;
+    }
+
+
+    .searchBar {
+        width: 100%;
+        height: 10vh;
+    }
+
+    .searchBarParentDiv {
+        width: 85%;
+    }
+
+
+    .mainContentParentDiv {
+        width: 100%;
+        height: auto;
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-bottom: 25px;
+    }
+
+
+
     .leftDiv {
         width: 100%;
-        height: 100%;
+        height: auto;
         display: flex;
         flex-direction: column;
         gap: 15px;
         margin-top: 15px;
     }
 
-    .rightDiv {
-        width: 100%;
-        padding-right: 0px;
-    }
-
-    .mainContentParentDiv {
-        height: 90vh;
-        flex-direction: column;
-    }
-
-    .searchBar {
-        width: 100%;
-    }
-
-
-    .searchBarParentDiv {
-        width: 85%;
-        height: fit-content;
-        position: relative;
-    }
-
-    .rowOne {
-       
-        flex-wrap: wrap;
-        width: 85%;
-        margin: auto;
-        height: 45vh;
-    }
-
-
-    .rowTwo {
-        flex-direction: column;
-
-
-    }
-
-    .rowTwo {
-        gap: 10px;
-        height: 30vh;
-    }
-
-    .rowTwoDiv {
-        background: rgba(212, 212, 212, 0.4);
-        backdrop-filter: blur(15px);
-        width: 85%;
-        height: 85%;
-        border-radius: 15px;
-    }
-
-    .rowThree {
-        width: 85%;
+    .leftChild {
+        width: 90%;
+        height: auto;
+        min-height: 250px;
+        padding: 15px;
         margin: auto;
     }
 
-    .todayTempParentDiv {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 10px;
-}
-
-.todayTemp {
-    min-width: 100px;
-    flex-shrink: 0;
-    text-align: center;
-    padding: 10px;
-}
-    .extraMetric {
-        background: rgba(212, 212, 212, 0.4);
-        padding: 5% 2%;
-        width: fit-content;
-        border-radius: 15px;
-        align-items: center;
-    }
-}
-@media screen and (max-width: 768px) {
-
-    .mainContentParentDiv {
-        flex-direction: column;
-        width: 100%;
+    #cityName {
+        font-size: 24px;
     }
 
-    .leftDiv,
+    #cityTemp {
+        font-size: 22px;
+    }
+
+
     .rightDiv {
         width: 100%;
-    }
-
-    .rightRow {
-        flex-wrap: wrap;
+        height: auto;
+        padding: 0 5%;
         gap: 15px;
     }
 
-    .rowOne {
-        justify-content: space-around;
+    #comingFiveDaysTitle {
+        font-size: 19px;
     }
 
+    .rightRow {
+        width: 100%;
+        height: auto;
+        min-height: 150px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+
+    .rowOne {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 12px;
+        margin: auto;
+    }
+
+    .extraMetric {
+        width: 45%;
+        padding: 15px 8px;
+        border-radius: 15px;
+        backdrop-filter: blur(15px);
+    }
+
+
     .rowTwo {
+        width: 100%;
+        height: auto;
+        display: flex;
         flex-direction: column;
         align-items: stretch;
+        gap: 12px;
+    }
+
+    .rowTwoDiv {
+        width: 100%;
+        min-height: 130px;
+        height: auto;
+        padding: 15px;
     }
 
     .AQI,
@@ -277,22 +299,65 @@ body {
         width: 100%;
     }
 
+    .rowThree {
+        width: 100%;
+        height: auto;
+        margin: auto;
+    }
+
     .todayTempParentDiv {
         display: flex;
-        flex-wrap: wrap;
-        gap: 15px;
+        flex-wrap: nowrap;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
     }
 
     .todayTemp {
-        flex: 1 1 80px;
+        min-width: 100px;
+        flex-shrink: 0;
+        padding: 10px;
     }
+
 
     .forecastRow {
-        gap: 8px;
+        display: flex;
         flex-wrap: wrap;
+        gap: 10px;
     }
 
-    body {
-        overflow-x: hidden;
+
+
+    .homeButton {
+        top: 10px;
+        left: 10px;
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+
+    .extraMetric {
+        width: 100%;
+    }
+
+    .leftChild {
+        width: 92%;
+    }
+
+    .rightDiv {
+        padding: 0 4%;
+    }
+
+    #cityName {
+        font-size: 21px;
+    }
+
+    .homeButton {
+        font-size: 11px;
+        padding: 7px 11px;
     }
 }
