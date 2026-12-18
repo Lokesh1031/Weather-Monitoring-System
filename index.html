@@ -20,9 +20,19 @@
             <img src="./search.png" alt="" width="35px" class="searchIcon" onclick="fetchData()">
         </div>
     </div>
-     <a href="welcome.html" class="homeButton">
+    <div class="accountButtons">
+    <a href="./welcome.html" class="homeButton">
         Home
     </a>
+
+    <span id="loggedInUser" class="loggedInUser">
+        Loading...
+    </span>
+
+    <button id="logoutButton" class="logoutButton">
+        Logout
+    </button>
+</div>
     <div class="mainContentParentDiv d-flex">
         <div class="leftDiv">
             <div class="currentTempDiv leftChild p-3 d-flex flex-column gap-2">
@@ -461,5 +471,6 @@ window.addEventListener("DOMContentLoaded", function() {
 
 });
     </script>
+    <script type="module" src="./dashboard-auth.js"></script>
 </body>
 </html>

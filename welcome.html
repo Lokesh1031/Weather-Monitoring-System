@@ -27,7 +27,10 @@
             <div class="tagline">
                 Real-Time <span>·</span> Accurate <span>·</span> Reliable
             </div>
-
+             <div class="auth-nav">
+        <a href="./login.html" class="nav-login">Login</a>
+        <a href="./signup.html" class="nav-signup">Sign Up</a>
+    </div>
         </header>
 
 
@@ -51,14 +54,10 @@
                     and air quality information in one place.
                 </p>
 
-                <a href="./index.html" class="get-started">
-
+               <a class="get-started disabled" id="getStarted" aria-disabled="true">
                     <img src="./sun.png" alt="Sun">
-
-                    <span>Get Started</span>
-
+                    <span id="getStartedText">Login to Get Started</span>
                     <span class="arrow">→</span>
-
                 </a>
 
                 <div class="trust-text">
@@ -160,6 +159,7 @@
         </section>
 
     </div>
+    <script type="module" src="./welcome-auth.js"></script>
 
 </body>
 

@@ -1,0 +1,23 @@
+{
+  "name": "wheather",
+  "version": "1.0.0",
+  "description": "Requirements\r ------------                                            ----> https://weathermonitoringsystem1.vercel.app\r HTML\r CSS\r JAVA SCRIPT with API Integeration\r for API Integeration use the WeatherAPI from ---- open Weathermap website for free API",
+  "main": "auth.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lokesh1031/Weather-Monitoring-System.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Lokesh1031/Weather-Monitoring-System/issues"
+  },
+  "homepage": "https://github.com/Lokesh1031/Weather-Monitoring-System#readme",
+  "dependencies": {
+    "resend": "^6.48.0"
+  }
+}

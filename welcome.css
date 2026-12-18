@@ -308,6 +308,67 @@ body {
     color: #d4e5f5;
 }
 
+
+
+.auth-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-login,
+.nav-signup {
+    padding: 11px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-login {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-signup {
+    color: #07366d;
+    background: white;
+}
+
+.nav-login:hover,
+.nav-signup:hover {
+    transform: translateY(-2px);
+}
+
+.get-started.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(40%);
+}
+
+.get-started:not(.disabled) {
+    opacity: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    filter: none;
+}
+
+@media (max-width: 767px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .auth-nav {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
 @media screen and (max-width: 1100px) {
     .welcome-page {
         padding: 20px 5%;
