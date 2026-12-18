@@ -68,7 +68,7 @@ document.querySelectorAll(".google-button").forEach(button => {
     });
 });
 
-// Email and password login
+
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -94,7 +94,7 @@ if (loginForm) {
     });
 }
 
-// Email and password signup
+
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
