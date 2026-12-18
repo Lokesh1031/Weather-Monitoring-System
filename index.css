@@ -22,32 +22,48 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    z-index: 1005;
+    pointer-events: auto;
 }
 
 .searchBarParentDiv {
     width: 50%;
     height: fit-content;
     position: relative;
+    z-index: 1006;
+    pointer-events: auto;
 }
 
 .inputfield {
     width: 100%;
     border-radius: 25px;
-    padding: 10px;
+    padding: 10px 50px 10px 15px;
     outline: none;
     border: none;
+    position: relative;
+    z-index: 1007;
+    pointer-events: auto;
 }
 
-.searchIcon {
+.searchButton {
     position: absolute;
-    right: 10px;
-    top: 5px;
-}
-
-.searchIcon:hover {
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
     cursor: pointer;
+    z-index: 1008;
+    padding: 5px;
+    pointer-events: auto;
 }
 
+.searchButton img {
+    display: block;
+    width: 30px;
+    pointer-events: none;
+}
 
 .mainContentParentDiv {
     height: 90vh;
@@ -593,6 +609,9 @@ body {
         gap: 8px !important;
     }
 
+
+
+
     .extraMetric img {
         width: 30px;
         height: 30px;
@@ -704,3 +723,4 @@ body {
         font-size: 11px;
     }
 }
+

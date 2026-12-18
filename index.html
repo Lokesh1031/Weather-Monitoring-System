@@ -1,126 +1,212 @@
+
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
-     <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Live Weather</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="./index.css">
+
+   
+    <style>
+        .accountButtons {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .accountButtons a,
+        .accountButtons button,
+        .accountButtons span {
+            pointer-events: auto;
+            position: relative;
+            z-index: 2001;
+        }
+
+        .homeButton {
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .searchBar {
+            position: relative;
+            z-index: 1000;
+            pointer-events: auto;
+        }
+
+        .searchBarParentDiv {
+            position: relative;
+            z-index: 1001;
+            pointer-events: auto;
+        }
+
+        .inputfield,
+        .searchButton {
+            pointer-events: auto;
+        }
+
+        .searchButton {
+            cursor: pointer;
+        }
+
+        .searchButton img {
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .accountButtons {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="searchBar">
-        <div class="searchBarParentDiv">
-            <input type="text" class="inputfield" placeholder="Search City">
-            <img src="./search.png" alt="" width="35px" class="searchIcon" onclick="fetchData()">
-        </div>
-    </div>
+
+   
     <div class="accountButtons">
-    <a href="./welcome.html" class="homeButton">
-        Home
-    </a>
 
-    <span id="loggedInUser" class="loggedInUser">
-        Loading...
-    </span>
+        <a href="./welcome.html" class="homeButton">
+            Home
+        </a>
 
-    <button id="logoutButton" class="logoutButton">
-        Logout
-    </button>
-</div>
+        <span id="loggedInUser" class="loggedInUser">
+            Loading...
+        </span>
+
+        <button type="button" id="logoutButton" class="logoutButton">
+            Logout
+        </button>
+
+    </div>
+
+  
+    <div class="searchBar">
+
+        <div class="searchBarParentDiv">
+
+            <input
+                type="text"
+                class="inputfield"
+                id="cityInput"
+                placeholder="Search City"
+                autocomplete="off"
+            >
+
+            <button type="button" class="searchButton" id="searchButton">
+                <img src="./search.png" alt="Search" width="35">
+            </button>
+
+        </div>
+
+    </div>
+
     <div class="mainContentParentDiv d-flex">
+
+  
         <div class="leftDiv">
+
+   
             <div class="currentTempDiv leftChild p-3 d-flex flex-column gap-2">
+
                 <h6 class="m-0" id="cityName">City Name</h6>
-                <h5 class="m-0"> <span id="cityTemp">-</span> &deg;C</h5>
+
+                <h5 class="m-0">
+                    <span id="cityTemp">-</span> &deg;C
+                </h5>
+
                 <h6 class="m-0" id="skyDesc">Sky Description</h6>
+
                 <hr class="line">
+
                 <div class="d-flex gap-2">
-                    <img src="./calendar.png" alt="" width="25px">
+                    <img src="./calendar.png" alt="Calendar" width="25px">
                     <h6 class="m-0" id="date">Date</h6>
                 </div>
+
                 <div class="d-flex gap-2">
-                    <img src="./time.png" alt="" width="25px">
+                    <img src="./time.png" alt="Time" width="25px">
                     <h6 class="m-0" id="time">Time</h6>
                 </div>
-            </div>
 
+            </div>
 
             <div class="nextFiveDays leftChild p-3 d-flex flex-column gap-2">
-                <h6 class="m-0" id="comingFiveDaysTitle">Coming 5 Days</h6>
+
+                <h6 class="m-0" id="comingFiveDaysTitle">
+                    Coming 5 Days
+                </h6>
+
                 <div id="forecastContainer" class="d-flex flex-column gap-1">
+
                     <div class="forecastRow d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-1 align-itms-center">
-                            <img src="./cloud.png" alt="" width="35px">
-                            <h6 class="m-0">7 &deg;C</h6>
+                        <div class="d-flex gap-1 align-items-center">
+                            <img src="./cloud.png" alt="Cloudy" width="35px">
+                            <h6 class="m-0">-- &deg;C</h6>
                         </div>
-                        <h6 class="m-0">Monday</h6>
-                        <h6 class="m-0">14-12-2026</h6>
-                    </div><div class="forecastRow d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-1 align-itms-center">
-                            <img src="./cloud.png" alt="" width="35px">
-                            <h6 class="m-0">7 &deg;C</h6>
-                        </div>
-                        <h6 class="m-0">Monday</h6>
-                        <h6 class="m-0">14-12-2026</h6>
-                    </div><div class="forecastRow d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-1 align-itms-center">
-                            <img src="./cloud.png" alt="" width="35px">
-                            <h6 class="m-0">7 &deg;C</h6>
-                        </div>
-                        <h6 class="m-0">Monday</h6>
-                        <h6 class="m-0">14-12-2026</h6>
-                    </div><div class="forecastRow d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-1 align-itms-center">
-                            <img src="./cloud.png" alt="" width="35px">
-                            <h6 class="m-0">7 &deg;C</h6>
-                        </div>
-                        <h6 class="m-0">Monday</h6>
-                        <h6 class="m-0">14-12-2026</h6>
-                    </div><div class="forecastRow d-flex align-items-center justify-content-between">
-                        <div class="d-flex gap-1 align-itms-center">
-                            <img src="./cloud.png" alt="" width="35px">
-                            <h6 class="m-0">7 &deg;C</h6>
-                        </div>
-                        <h6 class="m-0">Monday</h6>
-                        <h6 class="m-0">14-12-2026</h6>
+                        <h6 class="m-0">Day</h6>
+                        <h6 class="m-0">Date</h6>
                     </div>
+
                 </div>
+
             </div>
+
         </div>
 
-
         <div class="rightDiv">
+
             <div class="rightRow rowOne d-flex gap-2 justify-content-between align-items-center">
 
                 <div class="extraMetric d-flex gap-3">
-                    <img src="./flood.png" alt="" width="35px">
+                    <img src="./flood.png" alt="Humidity" width="35px">
                     <div>
                         <h6 class="m-0">Humidity</h6>
                         <h6 class="m-0" id="humidity">-</h6>
                     </div>
                 </div>
+
                 <div class="extraMetric d-flex gap-3">
-                    <img src="./wind (1).png" alt="" width="35px">
+                    <img src="./wind (1).png" alt="Pressure" width="35px">
                     <div>
                         <h6 class="m-0">Pressure</h6>
                         <h6 class="m-0" id="pressure">-</h6>
                     </div>
                 </div>
+
                 <div class="extraMetric d-flex gap-3">
-                    <img src="./hot .png" alt="" width="35px">
+                    <img src="./hot .png" alt="Feels like" width="35px">
                     <div>
                         <h6 class="m-0">Feels like</h6>
                         <h6 class="m-0" id="feelsLike">-</h6>
                     </div>
                 </div>
+
                 <div class="extraMetric d-flex gap-3">
-                    <img src="./eye.png" alt="" width="35px">
+                    <img src="./eye.png" alt="Visibility" width="35px">
                     <div>
                         <h6 class="m-0">Visibility</h6>
                         <h6 class="m-0" id="visiblity">-</h6>
@@ -129,51 +215,69 @@
 
             </div>
 
+            <!-- AQI and Sunrise/Sunset -->
             <div class="rightRow rowTwo d-flex justify-content-between align-items-center">
+
                 <div class="AQI rowTwoDiv p-3 d-flex flex-column gap-2">
+
                     <h5>Air Quality Index (AQI)</h5>
 
                     <div class="d-flex align-items-center justify-content-between">
-                        <img src="./wind (2).png" alt="" width="40px">
+
+                        <img src="./wind (2).png" alt="Air quality" width="40px">
+
                         <div class="text-center">
                             <h6 id="co">CO</h6>
                             <h6 id="coValue">-</h6>
                         </div>
+
                         <div class="text-center">
                             <h6 id="so2">SO2</h6>
                             <h6 id="so2Value">-</h6>
                         </div>
+
                         <div class="text-center">
                             <h6 id="o3">O3</h6>
                             <h6 id="o3Value">-</h6>
                         </div>
+
                         <div class="text-center">
                             <h6 id="no2">NO2</h6>
                             <h6 id="no2Value">-</h6>
                         </div>
+
                     </div>
+
                 </div>
 
                 <div class="sunRise rowTwoDiv p-3 gap-2">
+
                     <h5 class="m-0">Sunrise & Sunset</h5>
 
                     <div class="d-flex justify-content-between">
+
                         <div class="sunriseDiv d-flex gap-2 align-items-center">
-                            <img src="./sun.png" alt="" width="75px">
+
+                            <img src="./sun.png" alt="Sunrise" width="75px">
+
                             <div class="d-flex flex-column gap-1">
                                 <h6 class="m-0">Sunrise</h6>
                                 <h5 class="m-0" id="sunriseTime">-:-- Am</h5>
                             </div>
+
                         </div>
 
                         <div class="sunsetDiv d-flex gap-2 align-items-center">
-                            <img src="./moon.png" alt="" width="65px">
+
+                            <img src="./moon.png" alt="Sunset" width="65px">
+
                             <div class="d-flex flex-column gap-2">
                                 <h6 class="m-0">Sunset</h6>
                                 <h5 class="m-0" id="sunsetTime">-:-- Pm</h5>
                             </div>
 
                         </div>
+
                     </div>
 
                 </div>
@@ -181,296 +285,403 @@
             </div>
 
             <div class="rightRow rowThree d-flex flex-column gap-2">
+
                 <h5 class="m-0">Today</h5>
-                <div class="d-flex justify-content-between todayTempParentDiv" id="todayTempContainer">
-                   <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./wind (1).png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
+
+                <div class="d-flex justify-content-between todayTempParentDiv"
+                    id="todayTempContainer">
+
                     <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./cloud.png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
-                    <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./cloudy.png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
-                    <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./cloudy.png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
-                    <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./cloudy.png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
-                    <div class="todayTemp">
-                    <h6 class="m-0">9:00 AM</h6>
-                    <img src="./cloudy.png" alt="" width="35px">
-                    <h5>15 &deg;C</h5>
-                   </div>
+                        <h6 class="m-0">Loading...</h6>
+                    </div>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
+   
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvR+Vc4jQkC+hVqc2pM8ODewa9r"
         crossorigin="anonymous"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
         integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
         crossorigin="anonymous"></script>
+
     <script src="https://code.jquery.com/jquery-3.7.1.js"
-        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous"></script>
 
-<script>
 
-const API_KEY = "e079f70db78eaf3b5c6ff771ca43db13";
+    <script>
 
-function dateFormat(timestamp, timezoneOffset = 0) {
-    const date = new Date((timestamp + timezoneOffset) * 1000);
-    return date.toLocaleString("en-IN", {
-        timeZone: "UTC"
-    });
-}
+  
+        const API_KEY = "e079f70db78eaf3b5c6ff771ca43db13";
 
-async function fetchAQIData(lat, lon) {
 
-    const apiUrl = `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
-    try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) {
-            throw new Error("Failed to fetch AQI data");
+        function dateFormat(timestamp, timezoneOffset = 0) {
+
+            const date = new Date((timestamp + timezoneOffset) * 1000);
+
+            return date.toLocaleString("en-IN", {
+                timeZone: "UTC"
+            });
         }
-        const data = await response.json();
-        console.log("AQI Data:", data);
-        const components = data.list[0].components;
-        const aqi = data.list[0].main.aqi;
 
-        document.getElementById("coValue").innerText = components.co;
-        document.getElementById("so2Value").innerText = components.so2;
-        document.getElementById("o3Value").innerText = components.o3;
-        document.getElementById("no2Value").innerText = components.no2;
 
-        console.log("Air Quality Index:", aqi);
+        
+        async function fetchAQIData(lat, lon) {
 
-    } catch (error) {
-        console.error("AQI Error:", error);
-    }
-}
+            const apiUrl =
+                `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${API_KEY}`;
 
-function nextFiveDays(data) {
-    const dailyForecasts = {};
-    const timezoneOffset = data.city.timezone;
+            try {
 
-    data.list.forEach(item => {
-        const localDate = new Date(
-            (item.dt + timezoneOffset) * 1000
-        ).toISOString().split("T")[0];
-        if (!dailyForecasts[localDate]) {
-            dailyForecasts[localDate] = item;
-        } else {
-            const currentHour = new Date(
-                (dailyForecasts[localDate].dt + timezoneOffset) * 1000
-            ).getUTCHours();
+                const response = await fetch(apiUrl);
 
-            const newHour = new Date(
-                (item.dt + timezoneOffset) * 1000
-            ).getUTCHours();
+                if (!response.ok) {
+                    throw new Error("Failed to fetch AQI data");
+                }
 
-            if (Math.abs(newHour - 12) < Math.abs(currentHour - 12)) {
-                dailyForecasts[localDate] = item;
+                const data = await response.json();
+
+                console.log("AQI Data:", data);
+
+                const components = data.list[0].components;
+                const aqi = data.list[0].main.aqi;
+
+                document.getElementById("coValue").innerText = components.co;
+                document.getElementById("so2Value").innerText = components.so2;
+                document.getElementById("o3Value").innerText = components.o3;
+                document.getElementById("no2Value").innerText = components.no2;
+
+                console.log("Air Quality Index:", aqi);
+
+            } catch (error) {
+
+                console.error("AQI Error:", error);
+
             }
         }
-    });
 
 
-    let forecastHtml = "";
+        function nextFiveDays(data) {
 
-    Object.keys(dailyForecasts).slice(0, 5).forEach(date => {
-        const forecast = dailyForecasts[date];
-        const temp = forecast.main.temp.toFixed(1);
-        const icon = forecast.weather[0].icon;
+            const dailyForecasts = {};
+            const timezoneOffset = data.city.timezone;
 
-        const day = new Date(
-            (forecast.dt + timezoneOffset) * 1000
-        ).toLocaleDateString("en-US", {
-            weekday: "long",
-            timeZone: "UTC"
-        });
+            data.list.forEach(item => {
 
-        forecastHtml += `
-            <div class="forecastRow d-flex align-items-center justify-content-between">
-                <div class="d-flex gap-1 align-items-center">
-                    <img src="https://openweathermap.org/img/wn/${icon}.png"
-                         alt="Weather" width="35px">
-                    <h6 class="m-0">${temp} &deg;C</h6>
-                </div>
-                <h6 class="m-0">${day}</h6>
-                <h6 class="m-0">${date}</h6>
-            </div>
-        `;
-    });
+                const localDate = new Date(
+                    (item.dt + timezoneOffset) * 1000
+                ).toISOString().split("T")[0];
 
-    document.getElementById("forecastContainer").innerHTML =
-        forecastHtml;
-}
+                if (!dailyForecasts[localDate]) {
 
-function todayTemps(data) {
-    const timezoneOffset = data.city.timezone;
-    const todayDate = new Date(
-        Date.now() + timezoneOffset * 1000
-    ).toISOString().split("T")[0];
+                    dailyForecasts[localDate] = item;
 
-    const todayForecasts = data.list.filter(item => {
+                } else {
 
-        const forecastDate = new Date(
-            (item.dt + timezoneOffset) * 1000
-        ).toISOString().split("T")[0];
+                    const currentHour = new Date(
+                        (dailyForecasts[localDate].dt + timezoneOffset) * 1000
+                    ).getUTCHours();
 
-        return forecastDate === todayDate;
-    });
+                    const newHour = new Date(
+                        (item.dt + timezoneOffset) * 1000
+                    ).getUTCHours();
 
-    let todayHtml = "";
+                    if (Math.abs(newHour - 12) < Math.abs(currentHour - 12)) {
+                        dailyForecasts[localDate] = item;
+                    }
 
-    todayForecasts.forEach(item => {
+                }
 
-        const time = new Date(
-            (item.dt + timezoneOffset) * 1000
-        ).toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-            timeZone: "UTC"
-        });
+            });
 
-        const temp = item.main.temp.toFixed(1);
-        const icon = item.weather[0].icon;
-        const description = item.weather[0].description;
-        todayHtml += `
-            <div class="todayTemp">
-                <h6 class="m-0">${time}</h6>
-                <img
-                    src="https://openweathermap.org/img/wn/${icon}.png"
-                    alt="${description}"
-                    width="35px"
-                >
-                <h5>${temp}&deg;C</h5>
-            </div>
-        `;
-    });
-    document.getElementById("todayTempContainer").innerHTML =
-        todayHtml || "<h6>No forecast available for today</h6>";
-}
 
-async function fetchForecast(lat, lon) {
+            let forecastHtml = "";
 
-    const apiUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
-    try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) {
-            throw new Error("Failed to fetch forecast data");
-        }
-        const data = await response.json();
-        console.log("Forecast Data:", data);
-        nextFiveDays(data);
-        todayTemps(data);
-    } catch (error) {
-        console.error("Forecast Error:", error);
+            Object.keys(dailyForecasts).slice(0, 5).forEach(date => {
 
-    }
-}
+                const forecast = dailyForecasts[date];
 
-async function fetchData() {
+                const temp = forecast.main.temp.toFixed(1);
+                const icon = forecast.weather[0].icon;
 
-    const cityName = document
-        .getElementsByClassName("inputfield")[0]
-        .value.trim();
-    if (!cityName) {
-        alert("Please enter a city name");
-        return;
-    }
-    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(cityName)}&appid=${API_KEY}&units=metric`;
-    try {
-        const response = await fetch(apiUrl);
+                const day = new Date(
+                    (forecast.dt + timezoneOffset) * 1000
+                ).toLocaleDateString("en-US", {
+                    weekday: "long",
+                    timeZone: "UTC"
+                });
 
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || "Weather request failed");
+                const displayDate = new Date(date + "T00:00:00")
+                    .toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric"
+                    });
+
+                forecastHtml += `
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+
+                        <div class="d-flex gap-1 align-items-center">
+
+                            <img
+                                src="https://openweathermap.org/img/wn/${icon}.png"
+                                alt="Weather"
+                                width="35px"
+                            >
+
+                            <h6 class="m-0">${temp} &deg;C</h6>
+
+                        </div>
+
+                        <h6 class="m-0">${day}</h6>
+
+                        <h6 class="m-0">${displayDate}</h6>
+
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("forecastContainer").innerHTML =
+                forecastHtml;
+
         }
 
-        const formattedData = await response.json();
 
-        console.log("Current Weather Data:", formattedData);
+       
+        function todayTemps(data) {
 
-        document.getElementById("cityName").innerText =formattedData.name;
-        document.getElementById("cityTemp").innerText =formattedData.main.temp.toFixed(1);
-        document.getElementById("skyDesc").innerText = formattedData.weather[0].description;
+            const timezoneOffset = data.city.timezone;
 
-        document.getElementById("humidity").innerText = formattedData.main.humidity + " %";
-        document.getElementById("pressure").innerText =formattedData.main.pressure + " hPa";
+            const todayDate = new Date(
+                Date.now() + timezoneOffset * 1000
+            ).toISOString().split("T")[0];
 
-        document.getElementById("feelsLike").innerText =
-            formattedData.main.feels_like.toFixed(1) + " °C";
+            const todayForecasts = data.list.filter(item => {
 
-        document.getElementById("visiblity").innerText =
-            (formattedData.visibility / 1000).toFixed(1) + " km";
+                const forecastDate = new Date(
+                    (item.dt + timezoneOffset) * 1000
+                ).toISOString().split("T")[0];
 
-        const timezoneOffset = formattedData.timezone;
+                return forecastDate === todayDate;
 
-        const properDate = dateFormat(
-            formattedData.dt,
-            timezoneOffset
-        );
+            });
 
-        const dateParts = properDate.split(", ");
+            let todayHtml = "";
 
-        document.getElementById("date").innerText =dateParts[0];
+            todayForecasts.forEach(item => {
 
-        document.getElementById("time").innerText =dateParts[1];
+                const time = new Date(
+                    (item.dt + timezoneOffset) * 1000
+                ).toLocaleTimeString("en-US", {
+                    hour: "numeric",
+                    minute: "2-digit",
+                    hour12: true,
+                    timeZone: "UTC"
+                });
 
-        const sunriseTime = dateFormat(
-            formattedData.sys.sunrise,
-            timezoneOffset
-        );
+                const temp = item.main.temp.toFixed(1);
+                const icon = item.weather[0].icon;
+                const description = item.weather[0].description;
 
-        const sunsetTime = dateFormat(
-            formattedData.sys.sunset,
-            timezoneOffset
-        );
+                todayHtml += `
 
-        document.getElementById("sunriseTime").innerText =sunriseTime.split(", ")[1];
-        document.getElementById("sunsetTime").innerText =sunsetTime.split(", ")[1];
+                    <div class="todayTemp">
 
-        const lat = formattedData.coord.lat;
-        const lon = formattedData.coord.lon;
+                        <h6 class="m-0">${time}</h6>
 
-        console.log("Latitude:", lat);
-        console.log("Longitude:", lon);
-        fetchAQIData(lat, lon);
-        fetchForecast(lat, lon);
-    } catch (error) {
-        console.error("Weather Error:", error);
-        alert("Unable to fetch weather data: " + error.message);
-    }
-}
-document.querySelector(".inputfield").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
+                        <img
+                            src="https://openweathermap.org/img/wn/${icon}.png"
+                            alt="${description}"
+                            width="35px"
+                        >
+
+                        <h5>${temp}&deg;C</h5>
+
+                    </div>
+
+                `;
+
+            });
+
+            document.getElementById("todayTempContainer").innerHTML =
+                todayHtml || "<h6>No forecast available for today</h6>";
+
+        }
+
+
+
+        async function fetchForecast(lat, lon) {
+
+            const apiUrl =
+                `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
+
+            try {
+
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch forecast data");
+                }
+
+                const data = await response.json();
+
+                console.log("Forecast Data:", data);
+
+                nextFiveDays(data);
+                todayTemps(data);
+
+            } catch (error) {
+
+                console.error("Forecast Error:", error);
+
+            }
+        }
+
+        async function fetchData() {
+
+            const cityName = document
+                .getElementById("cityInput")
+                .value.trim();
+
+            if (!cityName) {
+
+                alert("Please enter a city name");
+                return;
+
+            }
+
+            const apiUrl =
+                `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(cityName)}&appid=${API_KEY}&units=metric`;
+
+            try {
+
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+
+                    const errorData = await response.json();
+
+                    throw new Error(
+                        errorData.message || "Weather request failed"
+                    );
+
+                }
+
+                const formattedData = await response.json();
+
+                console.log("Current Weather Data:", formattedData);
+
+                document.getElementById("cityName").innerText =
+                    formattedData.name;
+
+                document.getElementById("cityTemp").innerText =
+                    formattedData.main.temp.toFixed(1);
+
+                document.getElementById("skyDesc").innerText =
+                    formattedData.weather[0].description;
+
+
+                document.getElementById("humidity").innerText =
+                    formattedData.main.humidity + " %";
+
+                document.getElementById("pressure").innerText =
+                    formattedData.main.pressure + " hPa";
+
+                document.getElementById("feelsLike").innerText =
+                    formattedData.main.feels_like.toFixed(1) + " °C";
+
+                document.getElementById("visiblity").innerText =
+                    (formattedData.visibility / 1000).toFixed(1) + " km";
+
+
+        
+                const timezoneOffset = formattedData.timezone;
+
+                const properDate = dateFormat(
+                    formattedData.dt,
+                    timezoneOffset
+                );
+
+                const dateParts = properDate.split(", ");
+
+                document.getElementById("date").innerText =
+                    dateParts[0];
+
+                document.getElementById("time").innerText =
+                    dateParts[1];
+
+
+                const sunriseTime = dateFormat(
+                    formattedData.sys.sunrise,
+                    timezoneOffset
+                );
+
+                const sunsetTime = dateFormat(
+                    formattedData.sys.sunset,
+                    timezoneOffset
+                );
+
+                document.getElementById("sunriseTime").innerText =
+                    sunriseTime.split(", ")[1];
+
+                document.getElementById("sunsetTime").innerText =
+                    sunsetTime.split(", ")[1];
+
+
+                const lat = formattedData.coord.lat;
+                const lon = formattedData.coord.lon;
+
+                console.log("Latitude:", lat);
+                console.log("Longitude:", lon);
+
+
+                fetchAQIData(lat, lon);
+                fetchForecast(lat, lon);
+
+            } catch (error) {
+
+                console.error("Weather Error:", error);
+
+                alert("Unable to fetch weather data: " + error.message);
+
+            }
+
+        }
+
+        const cityInput = document.getElementById("cityInput");
+        const searchButton = document.getElementById("searchButton");
+
+        searchButton.addEventListener("click", fetchData);
+
+
+
+        cityInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+                fetchData();
+
+            }
+
+        });
+
+        cityInput.value = "Hyderabad";
         fetchData();
-    }
-});
-window.addEventListener("DOMContentLoaded", function() {
-    document.querySelector(".inputfield").value = "Hyderabad";
 
-    fetchData();
-
-});
     </script>
+
     <script type="module" src="./dashboard-auth.js"></script>
+
 </body>
+
 </html>
