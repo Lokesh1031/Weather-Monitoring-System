@@ -19,7 +19,9 @@
     <div class="auth-container">
 
         <div class="auth-header">
-            <div class="weather-icon"><img src="./sun.png" alt="" width="75px"></div>
+            <div class="weather-icon">
+                <img src="./sun.png" alt="Weather" width="75px">
+            </div>
             <h1>Create Account</h1>
             <p>Join us and stay updated with the weather.</p>
         </div>
@@ -95,6 +97,19 @@
 
         </form>
 
+        <div class="or-divider">
+            <span>OR</span>
+        </div>
+
+        <button type="button" class="google-button">
+            <img
+                src="https://www.google.com/favicon.ico"
+                alt="Google"
+                width="20"
+                height="20">
+            Continue with Google
+        </button>
+
         <div class="auth-footer">
             Already have an account?
             <a href="./login.html" class="auth-link">Login</a>
@@ -106,21 +121,21 @@
 
     </div>
 
-   <script>
-    function togglePassword(inputId, button) {
-        const input = document.getElementById(inputId);
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
 
-        if (input.type === "password") {
-            input.type = "text";
-            button.textContent = "Hide";
-        } else {
-            input.type = "password";
-            button.textContent = "Show";
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "Hide";
+            } else {
+                input.type = "password";
+                button.textContent = "Show";
+            }
         }
-    }
-</script>
+    </script>
 
-<script type="module" src="./auth.js"></script>
+    <script type="module" src="./auth.js"></script>
 
 </body>
 </html>

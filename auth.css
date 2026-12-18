@@ -175,6 +175,59 @@ body {
     text-decoration: underline;
 }
 
+
+
+/* OR Divider */
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ccc;
+}
+
+/* Google Login and Signup Button */
+.google-button {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: white;
+    color: #333;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-family: "Comfortaa", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.google-button:hover {
+    background: #f1f1f1;
+    border-color: #aaa;
+}
+
+.google-button img {
+    object-fit: contain;
+}
+
+
 @media (max-width: 600px) {
     body {
         background-attachment: scroll;
