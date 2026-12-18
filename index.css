@@ -495,3 +495,145 @@ body {
         min-width: 105px;
     }
 }
+
+
+
+
+
+
+
+
+@media screen and (max-width: 767px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .searchBar {
+        width: 100%;
+        padding: 90px 15px 20px;
+    }
+
+    .searchBarParentDiv {
+        width: 100%;
+    }
+
+    .homeButton {
+        position: absolute;
+        top: 10px;
+        left: 15px;
+        z-index: 1000;
+    }
+
+    .mainContentParentDiv {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100%;
+        height: auto;
+        padding: 10px 15px 25px;
+        gap: 15px;
+    }
+
+    .leftDiv,
+    .rightDiv {
+        width: 100% !important;
+        min-width: 0;
+        height: auto;
+        padding: 0;
+    }
+
+    .leftChild,
+    .rowTwoDiv {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .currentTempDiv {
+        min-height: 200px;
+    }
+
+    .nextFiveDays {
+        min-height: 0;
+    }
+
+    .forecastRow {
+        display: grid !important;
+        grid-template-columns: 30px 1fr 1fr 1.2fr;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .rightDiv {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .rightRow {
+        width: 100%;
+        min-height: 0 !important;
+        height: auto !important;
+    }
+
+    .rowOne {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-rows: auto;
+        align-content: start;
+        gap: 12px !important;
+    }
+
+    .extraMetric {
+        width: 100%;
+        min-width: 0;
+        min-height: 85px;
+        margin: 0 !important;
+        padding: 12px 8px;
+        gap: 8px !important;
+    }
+
+    .extraMetric img {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+    }
+
+    .extraMetric h6 {
+        font-size: 11px;
+    }
+
+    .rowTwo {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .rowTwoDiv {
+        padding: 15px;
+    }
+
+    .todayTempParentDiv {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        padding: 10px 0 15px;
+    }
+
+    .todayTemp {
+        flex: 0 0 140px !important;
+        width: 140px;
+        min-width: 140px;
+        max-width: 140px;
+        margin: 0 !important;
+    }
+
+    .rowThree {
+        min-height: 0;
+        overflow: hidden;
+    }
+}

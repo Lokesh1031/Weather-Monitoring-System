@@ -490,3 +490,75 @@ body {
         padding: 10px 0;
     }
 }
+
+
+
+
+
+
+
+
+@media screen and (max-width: 767px) {
+
+    html,
+    body {
+        width: 100%;
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .welcome-page {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+        height: auto !important;
+        overflow: visible !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero {
+        width: 100%;
+        height: auto !important;
+        min-height: 0;
+        padding: 25px 15px 20px;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-visual {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 280px;
+        margin: 20px auto;
+    }
+
+    .features {
+        position: relative;
+        width: 100%;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 15px;
+        margin: 0;
+    }
+
+    .feature-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .footer {
+        position: relative;
+        width: 100%;
+        margin-top: 15px;
+        padding: 15px;
+    }
+}
