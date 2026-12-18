@@ -361,3 +361,137 @@ body {
         padding: 7px 11px;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media screen and (max-width: 767px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background-attachment: scroll;
+        overflow-x: hidden;
+    }
+
+
+    .searchBar {
+        width: 100%;
+        height: auto;
+        padding: 60px 15px 15px;
+    }
+
+    .searchBarParentDiv {
+        width: 100%;
+    }
+
+
+    .mainContentParentDiv {
+        width: 100%;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 10px 15px;
+        gap: 15px;
+    }
+
+    .leftDiv,
+    .rightDiv {
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+    }
+
+    .leftDiv {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .leftChild {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 180px;
+        margin: 0 !important;
+        padding: 15px;
+    }
+
+    .rightDiv {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .rightRow {
+        width: 100% !important;
+        height: auto !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .extraMetric {
+        flex: 1 1 calc(50% - 12px);
+        width: auto !important;
+        min-width: 0;
+        padding: 15px 10px;
+    }
+
+    .rowTwoDiv {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 125px;
+        padding: 15px;
+    }
+
+    
+    .todayTempParentDiv {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        gap: 12px;
+        padding: 10px 0;
+        max-width: 100%;
+    }
+
+    .todayTemp {
+        flex: 0 0 120px;
+        min-width: 120px;
+        padding: 12px;
+    }
+
+
+    #forecastContainer {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .extraMetric {
+        flex: 1 1 100%;
+    }
+
+    .todayTemp {
+        flex-basis: 105px;
+        min-width: 105px;
+    }
+}
