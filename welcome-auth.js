@@ -8,39 +8,41 @@ import {
 const getStarted = document.getElementById("getStarted");
 const getStartedText = document.getElementById("getStartedText");
 
-if (!getStarted || !getStartedText) {
-    console.error("Get Started elements not found.");
-} else {
+const loginButton = document.getElementById("loginButton");
+const signupButton = document.getElementById("signupButton");
 
+onAuthStateChanged(auth, (user) => {
 
-    getStarted.style.display = "none";
+    if (user) {
 
-    onAuthStateChanged(auth, (user) => {
+        // Hide Login and Sign Up
+        loginButton.style.display = "none";
+        signupButton.style.display = "none";
 
-        if (user) {
+        // Show Get Started
+        getStarted.style.display = "inline-flex";
+        getStarted.classList.remove("disabled");
 
-     
-            getStarted.style.display = "inline-block";
-            getStarted.classList.remove("disabled");
+        getStartedText.textContent = "Get Started";
+        getStarted.href = "./index.html";
 
-            getStartedText.textContent = "Get Started";
-            getStarted.href = "./index.html";
+        getStarted.setAttribute("aria-disabled", "false");
 
-            getStarted.setAttribute("aria-disabled", "false");
+    } else {
 
-        } else {
+        // Show Login and Sign Up
+        loginButton.style.display = "inline-block";
+        signupButton.style.display = "inline-block";
 
-            
-            getStarted.style.display = "none";
-            getStarted.classList.add("disabled");
+        // Hide Get Started
+        getStarted.style.display = "none";
+        getStarted.classList.add("disabled");
 
-            getStartedText.textContent = "Login to Get Started";
-            getStarted.removeAttribute("href");
+        getStartedText.textContent = "Login to Get Started";
+        getStarted.removeAttribute("href");
 
-            getStarted.setAttribute("aria-disabled", "true");
+        getStarted.setAttribute("aria-disabled", "true");
 
-        }
+    }
 
-    });
-
-}
+});
