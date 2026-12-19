@@ -10,7 +10,6 @@ import {
 
 const welcomeURL = "./welcome.html";
 
-// Display messages
 function showMessage(elementId, message) {
     const element = document.getElementById(elementId);
 
@@ -19,7 +18,6 @@ function showMessage(elementId, message) {
     }
 }
 
-// Friendly Firebase errors
 function getFriendlyError(error) {
 
     console.error("Authentication Error:", error);
@@ -64,9 +62,6 @@ function getFriendlyError(error) {
     }
 }
 
-// ==================================
-// GOOGLE AUTHENTICATION
-// ==================================
 
 googleProvider.setCustomParameters({
     prompt: "select_account"
@@ -100,7 +95,6 @@ googleButtons.forEach(button => {
             showMessage("loginMessage", message);
             showMessage("signupMessage", message);
 
-            // Show exact error for debugging
             alert(
                 "Google Sign-In Failed\n\n" +
                 "Error Code: " + error.code +
@@ -115,9 +109,7 @@ googleButtons.forEach(button => {
 
 });
 
-// ==================================
-// EMAIL AND PASSWORD LOGIN
-// ==================================
+
 
 const loginForm = document.getElementById("loginForm");
 
@@ -155,10 +147,6 @@ if (loginForm) {
     });
 
 }
-
-// ==================================
-// EMAIL AND PASSWORD SIGNUP
-// ==================================
 
 const signupForm = document.getElementById("signupForm");
 

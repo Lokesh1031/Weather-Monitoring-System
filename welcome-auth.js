@@ -15,11 +15,9 @@ onAuthStateChanged(auth, (user) => {
 
     if (user) {
 
-        // Hide Login and Sign Up
+        
         loginButton.style.display = "none";
         signupButton.style.display = "none";
-
-        // Show Get Started
         getStarted.style.display = "inline-flex";
         getStarted.classList.remove("disabled");
 
@@ -30,11 +28,11 @@ onAuthStateChanged(auth, (user) => {
 
     } else {
 
-        // Show Login and Sign Up
+    
         loginButton.style.display = "inline-block";
         signupButton.style.display = "inline-block";
 
-        // Hide Get Started
+    
         getStarted.style.display = "none";
         getStarted.classList.add("disabled");
 

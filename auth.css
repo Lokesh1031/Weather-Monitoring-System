@@ -228,6 +228,7 @@ body {
 }
 
 
+
 @media (max-width: 600px) {
     body {
         background-attachment: scroll;
@@ -252,3 +253,6 @@ body {
         font-size: 10px;
     }
 }
+
+
+
