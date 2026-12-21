@@ -229,6 +229,34 @@ body {
 
 
 
+/* Forgot Password */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+.form-options .auth-link {
+    color: #2878d0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-options .auth-link:hover {
+    text-decoration: underline;
+}
+
+#resetMessage {
+    font-size: 13px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+
 @media (max-width: 600px) {
     body {
         background-attachment: scroll;

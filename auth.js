@@ -5,18 +5,27 @@ import {
     signInWithPopup,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    sendPasswordResetEmail,
+    sendEmailVerification,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 const welcomeURL = "./welcome.html";
 
+// DISPLAY MESSAGES
+
 function showMessage(elementId, message) {
+
     const element = document.getElementById(elementId);
 
     if (element) {
         element.textContent = message;
     }
 }
+
+
+// FRIENDLY ERROR MESSAGES
 
 function getFriendlyError(error) {
 
@@ -63,6 +72,8 @@ function getFriendlyError(error) {
 }
 
 
+// GOOGLE SIGN-IN
+
 googleProvider.setCustomParameters({
     prompt: "select_account"
 });
@@ -82,24 +93,15 @@ googleButtons.forEach(button => {
 
             console.log("Google Sign-In Successful!");
             console.log("User:", result.user);
-            console.log("Email:", result.user.email);
 
             window.location.replace(welcomeURL);
 
         } catch (error) {
 
-            console.error("Google Sign-In Error:", error);
-
             const message = getFriendlyError(error);
 
             showMessage("loginMessage", message);
             showMessage("signupMessage", message);
-
-            alert(
-                "Google Sign-In Failed\n\n" +
-                "Error Code: " + error.code +
-                "\nError Message: " + error.message
-            );
 
             button.disabled = false;
             button.textContent = "Continue with Google";
@@ -110,6 +112,10 @@ googleButtons.forEach(button => {
 });
 
 
+// EMAIL LOGIN
+
+
+// EMAIL LOGIN + RESEND VERIFICATION
 
 const loginForm = document.getElementById("loginForm");
 
@@ -119,11 +125,8 @@ if (loginForm) {
 
         event.preventDefault();
 
-        const email =
-            document.getElementById("loginEmail").value.trim();
-
-        const password =
-            document.getElementById("loginPassword").value;
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
 
         const button = loginForm.querySelector(".auth-button");
 
@@ -132,7 +135,32 @@ if (loginForm) {
             button.disabled = true;
             button.textContent = "Logging in...";
 
-            await signInWithEmailAndPassword(auth, email, password);
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            const user = userCredential.user;
+
+            await user.reload();
+
+            if (!user.emailVerified) {
+
+                await sendEmailVerification(user);
+
+                await signOut(auth);
+
+                showMessage(
+                    "loginMessage",
+                    "Your email is not verified. A new verification email has been sent. Please check your inbox and spam folder."
+                );
+
+                button.disabled = false;
+                button.textContent = "Login";
+
+                return;
+            }
 
             window.location.replace(welcomeURL);
 
@@ -148,59 +176,140 @@ if (loginForm) {
 
 }
 
+
+// EMAIL SIGNUP + VERIFICATION EMAIL
+
+
+
+
 const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
-
-    signupForm.addEventListener("submit", async event => {
-
+    signupForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const name =
-            document.getElementById("fullName").value.trim();
-
-        const email =
-            document.getElementById("signupEmail").value.trim();
-
-        const password =
-            document.getElementById("signupPassword").value;
-
-        const confirmPassword =
-            document.getElementById("confirmPassword").value;
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
 
         const button = signupForm.querySelector(".auth-button");
 
         if (password !== confirmPassword) {
-
             showMessage("signupMessage", "Passwords do not match.");
+            return;
+        }
+
+        try {
+            button.disabled = true;
+            button.textContent = "Creating account...";
+
+            const userCredential = await createUserWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            await updateProfile(userCredential.user, {
+                displayName: name
+            });
+
+            // Send verification email
+            await sendEmailVerification(userCredential.user);
+
+            // Sign out until email is verified
+            await signOut(auth);
+
+            showMessage(
+                "signupMessage",
+                "Verification email sent! Please verify your email before logging in."
+            );
+
+            button.textContent = "Email Sent";
+
+            // Redirect to login page after a short delay
+            setTimeout(() => {
+                window.location.replace("./login.html");
+            }, 2500);
+
+        } catch (error) {
+            console.error("Signup Error:", error.code, error.message);
+
+            showMessage(
+                "signupMessage",
+                getFriendlyError(error)
+            );
+
+            button.disabled = false;
+            button.textContent = "Create Account";
+        }
+    });
+}
+
+
+// FORGOT PASSWORD
+
+const forgotPassword = document.getElementById("forgotPassword");
+
+if (forgotPassword) {
+
+    forgotPassword.addEventListener("click", async event => {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("loginEmail").value.trim();
+
+        const message =
+            document.getElementById("resetMessage");
+
+        if (!message) return;
+
+        message.textContent = "";
+
+        if (!email) {
+
+            message.textContent =
+                "Please enter your registered email address first.";
+
+            message.style.color = "red";
 
             return;
         }
 
         try {
 
-            button.disabled = true;
-            button.textContent = "Creating account...";
+            await sendPasswordResetEmail(auth, email);
 
-            const userCredential =
-                await createUserWithEmailAndPassword(
-                    auth,
-                    email,
-                    password
-                );
+            message.textContent =
+                "Password reset link sent! Please check your email.";
 
-            await updateProfile(userCredential.user, {
-                displayName: name
-            });
-
-            window.location.replace(welcomeURL);
+            message.style.color = "green";
 
         } catch (error) {
 
-            showMessage("signupMessage", getFriendlyError(error));
+            console.error("Password Reset Error:", error);
 
-            button.disabled = false;
-            button.textContent = "Create Account";
+            if (error.code === "auth/invalid-email") {
+
+                message.textContent = "Please enter a valid email address.";
+
+            } else if (error.code === "auth/user-not-found") {
+
+                message.textContent = "No account found with this email.";
+
+            } else if (error.code === "auth/too-many-requests") {
+
+                message.textContent =
+                    "Too many attempts. Please try again later.";
+
+            } else {
+
+                message.textContent =
+                    "Unable to send reset email. Please try again.";
+            }
+
+            message.style.color = "red";
         }
 
     });
