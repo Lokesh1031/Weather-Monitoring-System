@@ -1,5 +1,6 @@
 
 import { auth } from "./firebase.js";
+// Import the Firebase authentication module from the firebase.js file
 
 import {
     onAuthStateChanged
@@ -10,12 +11,10 @@ const getStartedText = document.getElementById("getStartedText");
 
 const loginButton = document.getElementById("loginButton");
 const signupButton = document.getElementById("signupButton");
-
+// Get references to the "Get Started" button, its text element, and the login/signup buttons in the DOM
 onAuthStateChanged(auth, (user) => {
-
-    if (user) {
-
-        
+// Listen for changes in the user's authentication state using Firebase's onAuthStateChanged function
+    if (user) {        
         loginButton.style.display = "none";
         signupButton.style.display = "none";
         getStarted.style.display = "inline-flex";
@@ -27,12 +26,8 @@ onAuthStateChanged(auth, (user) => {
         getStarted.setAttribute("aria-disabled", "false");
 
     } else {
-
-    
         loginButton.style.display = "inline-block";
         signupButton.style.display = "inline-block";
-
-    
         getStarted.style.display = "none";
         getStarted.classList.add("disabled");
 

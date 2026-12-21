@@ -6,9 +6,9 @@ import { onAuthStateChanged } from
 
 const getStarted = document.getElementById("getStarted");
 const getStartedText = document.getElementById("getStartedText");
-
+// Get references to the "Get Started" button and its text element in the DOM
 onAuthStateChanged(auth, (user) => {
-
+// Listen for changes in the user's authentication state using Firebase's onAuthStateChanged function
     if (user) {
         getStarted.classList.remove("disabled");
         getStartedText.textContent = "Get Started";

@@ -12,15 +12,17 @@
         rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous">
+        <!-- Link to Bootstrap CSS for styling the page -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Preconnect to Google Fonts for improved loading performance -->
 
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap"
         rel="stylesheet">
-
+<!-- Link to Google Fonts for custom font styling -->
     <link rel="stylesheet" href="./index.css">
-
+<!-- Link to the CSS file for styling the index page -->
    
     <style>
         .accountButtons {
@@ -124,16 +126,17 @@
 
     </div>
 
-    <div class="mainContentParentDiv d-flex">
-
+    <div class="mainContentParentDiv d-flex"><!-- Main content container with flex layout -->
+        <!-- Left and right sections for weather information -->
+         <!--d-flex is a bootstrap property that converts the flex in column wise where as we have the css property can also instead of that is flex-direction:column-->
   
         <div class="leftDiv">
 
    
             <div class="currentTempDiv leftChild p-3 d-flex flex-column gap-2">
 
-                <h6 class="m-0" id="cityName">City Name</h6>
-
+                <h6 class="m-0" id="cityName">City Name</h6><!-- Display the name of the city -->
+                <!-- m-0 is a bootstrap property that removes the margin from the element -->
                 <h5 class="m-0">
                     <span id="cityTemp">-</span> &deg;C
                 </h5>
@@ -155,6 +158,7 @@
             </div>
 
             <div class="nextFiveDays leftChild p-3 d-flex flex-column gap-2">
+                <!-- Next 5 days forecast section, It predict the data for the next 5 days-->
 
                 <h6 class="m-0" id="comingFiveDaysTitle">
                     Coming 5 Days
@@ -178,7 +182,7 @@
         </div>
 
         <div class="rightDiv">
-
+        <!-- Right section for additional weather metrics and information -->
             <div class="rightRow rowOne d-flex gap-2 justify-content-between align-items-center">
 
                 <div class="extraMetric d-flex gap-3">
@@ -251,6 +255,7 @@
                 </div>
 
                 <div class="sunRise rowTwoDiv p-3 gap-2">
+                    <!-- Sunrise and Sunset section, It shows the sunrise and sunset time for the searched city -->
 
                     <h5 class="m-0">Sunrise & Sunset</h5>
 
@@ -320,8 +325,13 @@
     <script>
 
   
-        const API_KEY = "e079f70db78eaf3b5c6ff771ca43db13";
+        const API_KEY = "e079f70db78eaf3b5c6ff771ca43db13";  // OpenWeatherMap API key for fetching weather data
+        //create an API key from openweathermap.org and paste it here to fetch the data from the API
 
+//timestamp receives time in Unix seconds.
+// timezoneOffset receives the city's timezone difference in seconds.
+// new Date() converts the timestamp into a JavaScript Date object.
+// toLocaleString() formats the date and time into a readable format.
 
         function dateFormat(timestamp, timezoneOffset = 0) {
 
@@ -333,7 +343,7 @@
         }
 
 
-        
+        // Function to fetch Air Quality Index (AQI) data based on latitude and longitude
         async function fetchAQIData(lat, lon) {
 
             const apiUrl =
@@ -368,7 +378,7 @@
             }
         }
 
-
+// function to fetch and display the next five days of weather forecast data
         function nextFiveDays(data) {
 
             const dailyForecasts = {};
@@ -402,7 +412,6 @@
 
             });
 
-
             let forecastHtml = "";
 
             Object.keys(dailyForecasts).slice(0, 5).forEach(date => {
@@ -428,23 +437,16 @@
 
                 forecastHtml += `
                     <div class="forecastRow d-flex align-items-center justify-content-between">
-
                         <div class="d-flex gap-1 align-items-center">
-
                             <img
                                 src="https://openweathermap.org/img/wn/${icon}.png"
                                 alt="Weather"
                                 width="35px"
                             >
-
                             <h6 class="m-0">${temp} &deg;C</h6>
-
                         </div>
-
                         <h6 class="m-0">${day}</h6>
-
                         <h6 class="m-0">${displayDate}</h6>
-
                     </div>
                 `;
 
@@ -455,9 +457,10 @@
 
         }
 
-
-       
+// function to fetch and display today's hourly temperature forecast data
+// Receives forecast data.Identifies today's date using the city's timezone. Filters forecast records belonging to today, Extracts time, temperature, weather icon and description,Dynamically creates HTML cards,Displays them inside todayTempContainer
         function todayTemps(data) {
+
 
             const timezoneOffset = data.city.timezone;
 
@@ -470,15 +473,10 @@
                 const forecastDate = new Date(
                     (item.dt + timezoneOffset) * 1000
                 ).toISOString().split("T")[0];
-
                 return forecastDate === todayDate;
-
             });
-
             let todayHtml = "";
-
             todayForecasts.forEach(item => {
-
                 const time = new Date(
                     (item.dt + timezoneOffset) * 1000
                 ).toLocaleTimeString("en-US", {
@@ -495,19 +493,14 @@
                 todayHtml += `
 
                     <div class="todayTemp">
-
                         <h6 class="m-0">${time}</h6>
-
                         <img
                             src="https://openweathermap.org/img/wn/${icon}.png"
                             alt="${description}"
                             width="35px"
                         >
-
                         <h5>${temp}&deg;C</h5>
-
                     </div>
-
                 `;
 
             });
@@ -517,8 +510,7 @@
 
         }
 
-
-
+        // Function to fetch weather forecast data based on latitude and longitude
         async function fetchForecast(lat, lon) {
 
             const apiUrl =
@@ -531,21 +523,19 @@
                 if (!response.ok) {
                     throw new Error("Failed to fetch forecast data");
                 }
-
                 const data = await response.json();
-
                 console.log("Forecast Data:", data);
 
-                nextFiveDays(data);
-                todayTemps(data);
+                nextFiveDays(data);// Call the function to display the next five days of forecast data
+
+                todayTemps(data);// Call the function to display today's hourly temperature forecast data
 
             } catch (error) {
-
                 console.error("Forecast Error:", error);
-
             }
         }
-
+// Function to fetch and display current weather data based on city name
+//main function that fetches the weather data for the city entered by the user in the search bar. It constructs the API URL using the city name and API key, makes a fetch request to the OpenWeatherMap API, and processes the response. If successful, it updates various elements on the page with the current weather information, including temperature, sky description, humidity, pressure, feels like temperature, visibility, date, time, sunrise and sunset times. It also calls functions to fetch AQI data and forecast data based on the city's latitude and longitude.
         async function fetchData() {
 
             const cityName = document
@@ -580,30 +570,20 @@
 
                 console.log("Current Weather Data:", formattedData);
 
-                document.getElementById("cityName").innerText =
-                    formattedData.name;
+                document.getElementById("cityName").innerText =formattedData.name;
 
-                document.getElementById("cityTemp").innerText =
-                    formattedData.main.temp.toFixed(1);
+                document.getElementById("cityTemp").innerText = formattedData.main.temp.toFixed(1);
 
-                document.getElementById("skyDesc").innerText =
-                    formattedData.weather[0].description;
+                document.getElementById("skyDesc").innerText = formattedData.weather[0].description;
 
+                document.getElementById("humidity").innerText = formattedData.main.humidity + " %";
 
-                document.getElementById("humidity").innerText =
-                    formattedData.main.humidity + " %";
+                document.getElementById("pressure").innerText = formattedData.main.pressure + " hPa";
 
-                document.getElementById("pressure").innerText =
-                    formattedData.main.pressure + " hPa";
+                document.getElementById("feelsLike").innerText = formattedData.main.feels_like.toFixed(1) + " °C";
 
-                document.getElementById("feelsLike").innerText =
-                    formattedData.main.feels_like.toFixed(1) + " °C";
+                document.getElementById("visiblity").innerText = (formattedData.visibility / 1000).toFixed(1) + " km";
 
-                document.getElementById("visiblity").innerText =
-                    (formattedData.visibility / 1000).toFixed(1) + " km";
-
-
-        
                 const timezoneOffset = formattedData.timezone;
 
                 const properDate = dateFormat(
@@ -637,8 +617,8 @@
                     sunsetTime.split(", ")[1];
 
 
-                const lat = formattedData.coord.lat;
-                const lon = formattedData.coord.lon;
+                const lat = formattedData.coord.lat;// Get the latitude of the city from the API response
+                const lon = formattedData.coord.lon;// Get the longitude of the city from the API response
 
                 console.log("Latitude:", lat);
                 console.log("Longitude:", lon);
@@ -656,13 +636,11 @@
             }
 
         }
-
+// default city to be displayed when the page loads for the first time
         const cityInput = document.getElementById("cityInput");
         const searchButton = document.getElementById("searchButton");
 
         searchButton.addEventListener("click", fetchData);
-
-
 
         cityInput.addEventListener("keydown", function (event) {
 
@@ -674,8 +652,7 @@
             }
 
         });
-
-        cityInput.value = "Hyderabad";
+        cityInput.value = "Hyderabad";// Set default city to Hyderabad
         fetchData();
 
     </script>

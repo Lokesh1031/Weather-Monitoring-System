@@ -1,4 +1,3 @@
-
 import { auth } from "./firebase.js";
 
 import {
@@ -6,10 +5,17 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
 
     if (!user) {
+        window.location.replace("./login.html");
+        return;
+    }
+
+    await user.reload();
+
+    if (!user.emailVerified) {
+        await signOut(auth);
         window.location.replace("./login.html");
         return;
     }
@@ -22,10 +28,10 @@ onAuthStateChanged(auth, (user) => {
 
 });
 
-
 const logoutButton = document.getElementById("logoutButton");
 
 if (logoutButton) {
+
     logoutButton.addEventListener("click", async () => {
 
         try {
@@ -37,4 +43,5 @@ if (logoutButton) {
         }
 
     });
+
 }

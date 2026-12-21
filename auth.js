@@ -1,6 +1,6 @@
 
 import { auth, googleProvider } from "./firebase.js";
-
+// Import necessary Firebase functions
 import {
     signInWithPopup,
     createUserWithEmailAndPassword,
@@ -11,9 +11,9 @@ import {
     signOut
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const welcomeURL = "./welcome.html";
+const welcomeURL = "./index.html";
 
-// DISPLAY MESSAGES
+// Display messages to the user in the UI
 
 function showMessage(elementId, message) {
 
@@ -25,7 +25,7 @@ function showMessage(elementId, message) {
 }
 
 
-// FRIENDLY ERROR MESSAGES
+// error handling function to provide user messages 
 
 function getFriendlyError(error) {
 
@@ -112,10 +112,9 @@ googleButtons.forEach(button => {
 });
 
 
-// EMAIL LOGIN
 
 
-// EMAIL LOGIN + RESEND VERIFICATION
+// EMAIL LOGIN + RESEND VERIFICATION  -- when the user is not verified, they will be logged out and a new verification email will be sent to them.
 
 const loginForm = document.getElementById("loginForm");
 
@@ -125,10 +124,10 @@ if (loginForm) {
 
         event.preventDefault();
 
-        const email = document.getElementById("loginEmail").value.trim();
-        const password = document.getElementById("loginPassword").value;
+        const email = document.getElementById("loginEmail").value.trim();  //email input value
+        const password = document.getElementById("loginPassword").value;   //password input value
 
-        const button = loginForm.querySelector(".auth-button");
+        const button = loginForm.querySelector(".auth-button");//login button
 
         try {
 
@@ -164,7 +163,7 @@ if (loginForm) {
 
             window.location.replace(welcomeURL);
 
-        } catch (error) {
+        } catch (error) { // In case of an error during login, display a message to the user
 
             showMessage("loginMessage", getFriendlyError(error));
 
@@ -177,7 +176,7 @@ if (loginForm) {
 }
 
 
-// EMAIL SIGNUP + VERIFICATION EMAIL
+// EMAIL SIGNUP + VERIFICATION EMAIL -- when the user signs up, they will receive a verification email and will be logged out until they verify their email.
 
 
 
@@ -232,7 +231,8 @@ if (signupForm) {
                 window.location.replace("./login.html");
             }, 2500);
 
-        } catch (error) {
+        }
+        catch (error) {  // Handle errors during signup
             console.error("Signup Error:", error.code, error.message);
 
             showMessage(
