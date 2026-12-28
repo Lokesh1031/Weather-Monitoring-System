@@ -228,8 +228,7 @@ body {
 }
 
 
-
-/* Forgot Password */
+/* Forms */
 
 .form-options {
     display: flex;
@@ -282,5 +281,188 @@ body {
     }
 }
 
+
+
+
+
+
+/* Main login page layout */
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    padding: 35px;
+    gap: 50px;
+    box-sizing: border-box;
+}
+
+/* Both sections have equal dimensions */
+.login-page .auth-container,
+.login-info {
+    width: 100%;
+    min-width: 0;
+    min-height: 650px;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 25px;
+}
+
+/* Left side login form */
+.login-page .auth-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px;
+}
+
+/* Right side information section */
+.login-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(15, 45, 75, 0.85),
+        rgba(25, 90, 125, 0.65)
+    );
+
+    backdrop-filter: blur(12px);
+    color: white;
+}
+/* Information content width */
+.info-content {
+    max-width: 520px;
+}
+
+/* Website logo and name */
+.info-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 45px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* Main information heading */
+.info-content h1 {
+    font-size: 38px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Website description */
+.info-description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 35px;
+}
+
+/* Weather feature list */
+.weather-features {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Individual feature */
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Feature icon */
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 24px;
+}
+
+/* Feature heading */
+.feature-item h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+/* Feature description */
+.feature-item p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Bottom information text */
+.info-footer {
+    margin-top: 40px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Tablet and mobile responsive layout */
+@media screen and (max-width: 900px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+        padding: 25px 15px;
+    }
+
+    .login-info {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .info-content h1 {
+        font-size: 30px;
+    }
+
+    .info-logo {
+        margin-bottom: 25px;
+    }
+
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 480px) {
+
+    .login-page {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .login-info {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .info-content h1 {
+        font-size: 25px;
+    }
+
+    .info-description {
+        font-size: 13px;
+    }
+
+    .feature-item {
+        gap: 12px;
+    }
+
+}
 
 

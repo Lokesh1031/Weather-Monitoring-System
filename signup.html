@@ -8,121 +8,194 @@
 
     <title>Sign Up | Live Weather</title>
 
-    <link rel="stylesheet" href="./auth.css"><!-- Link to the CSS file for styling the signup page -->
+    <link rel="stylesheet" href="./auth.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap"
-        rel="stylesheet"><!-- Link to Google Fonts for custom font styling -->
+        rel="stylesheet">
+        <!-- Link to Google Fonts for custom font styling -->
 </head>
 
 <body>
-    <!--sign up page content Including all-->
-    <div class="auth-container">
 
-        <div class="auth-header">
-            <div class="weather-icon">
-                <img src="./sun.png" alt="Weather" width="75px">
-            </div>
-            <h1>Create Account</h1>
-            <p>Join us and stay updated with the weather.</p>
-        </div>
+    <!-- Main signup page layout -->
+    <div class="login-page">
 
-        <form id="signupForm">
+        <!-- Left side: Signup form -->
+        <div class="auth-container">
 
-            <div class="input-group">
-                <label for="fullName">Full Name</label><!-- Input field for user's full name -->
-                <input
-                    type="text"
-                    id="fullName"
-                    placeholder="Enter your full name"
-                    required
-                >
+            <div class="auth-header">
+                <div class="weather-icon">
+                    <img src="./sun.png" alt="Weather" width="75px">
+                </div>
+
+                <h1>Create Account</h1>
+                <p>Join us and stay updated with the weather.</p>
             </div>
 
-            <div class="input-group">
-                <label for="signupEmail">Email Address</label><!-- Input field for user's email address -->
-                <input
-                    type="email"
-                    id="signupEmail"
-                    placeholder="Enter your email"
-                    required
-                >
-            </div>
+            <form id="signupForm">
 
-            <div class="input-group">
-                <label for="signupPassword">Password</label><!-- Input field for user's password -->
-
-                <div class="password-wrapper">
+                <div class="input-group">
+                    <label for="fullName">Full Name</label>
                     <input
-                        type="password"
-                        id="signupPassword"
-                        placeholder="Create a password"
-                        minlength="8"
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
                         required
                     >
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        onclick="togglePassword('signupPassword', this)">
-                        Show
-                    </button>
                 </div>
-            </div>
 
-            <div class="input-group">
-                <label for="confirmPassword">Confirm Password</label><!-- Input field for confirming user's password -->
-
-                <div class="password-wrapper">
+                <div class="input-group">
+                    <label for="signupEmail">Email Address</label>
                     <input
-                        type="password"
-                        id="confirmPassword"
-                        placeholder="Confirm your password"
-                        minlength="8"
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
                         required
                     >
-
-                    <button
-                        type="button"
-                        class="toggle-password"
-                        onclick="togglePassword('confirmPassword', this)">
-                        Show
-                    </button>
                 </div>
+
+                <div class="input-group">
+                    <label for="signupPassword">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('signupPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword('confirmPassword', this)">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+                <p class="auth-message" id="signupMessage"></p>
+
+            </form>
+
+            <div class="or-divider">
+                <span>OR</span>
             </div>
 
-            <button type="submit" class="auth-button">
-                Create Account
+            <button type="button" class="google-button">
+                <img
+                    src="https://www.google.com/favicon.ico"
+                    alt="Google"
+                    width="20"
+                    height="20">
+                Continue with Google
             </button>
 
-            <p class="auth-message" id="signupMessage"></p>
+            <div class="auth-footer">
+                Already have an account?
+                <a href="./login.html" class="auth-link">Login</a>
+            </div>
 
-        </form>
+            <a href="./welcome.html" class="back-home">
+                ← Back to Home
+            </a>
 
-        <div class="or-divider">
-            <span>OR</span>
         </div>
 
-        <button type="button" class="google-button">
-            <img
-                src="https://www.google.com/favicon.ico"
-                alt="Google"
-                width="20"
-                height="20">
-            Continue with Google
-        </button>
+        <!-- Right side: Website information -->
+        <div class="login-info">
 
-        <div class="auth-footer">
-            Already have an account?
-            <a href="./login.html" class="auth-link">Login</a>
+            <div class="info-content">
+
+                <div class="info-logo">
+                    <img src="./sun.png" alt="Weather" width="55">
+                    <span>Live Weather</span>
+                </div>
+
+                <h1>Stay Ahead of the Weather</h1>
+
+                <p class="info-description">
+                    Get accurate and real-time weather information
+                    to plan your day with confidence. Explore weather
+                    conditions, forecasts and environmental updates
+                    in one place.
+                </p>
+
+                
+                <div class="weather-features">
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><img src="./sun.png" alt="Weather" width="50px"></div>
+                        <div>
+                            <h3>Live Weather Updates</h3>
+                            <p>Check current temperature and weather conditions for any city.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><img src="./calendar.png" alt="Weather" width="50px"></div>
+                        <div>
+                            <h3>5-Day Forecast</h3>
+                            <p>Plan ahead with upcoming weather predictions.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><img src="./wind (1).png" alt="Weather" width="50px"></div>
+                        <div>
+                            <h3>Air Quality Information</h3>
+                            <p>Monitor air quality and important pollution indicators.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><img src="./sun (2).png" alt="Weather" width="50px"></div>
+                        <div>
+                            <h3>Sunrise and Sunset</h3>
+                            <p>Know daily sunrise and sunset timings.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="info-footer">
+                    YOUR WEATHER, YOUR WAY.
+                </p>
+
+            </div>
+
         </div>
-
-        <a href="./welcome.html" class="back-home">
-            ← Back to Home
-        </a>
 
     </div>
 
+    <!-- Password visibility script -->
     <script>
-        // password visibility script --- Hide, Show password
         function togglePassword(inputId, button) {
             const input = document.getElementById(inputId);
 
@@ -135,7 +208,8 @@
             }
         }
     </script>
-    <!--Link to the JavaScript file for handling authentication logic-->
+
+    <!-- Authentication JavaScript -->
     <script type="module" src="./auth.js"></script>
 
 </body>
